@@ -1,0 +1,26 @@
+const int ldrPin = A0;
+const int buzzerPin = 8;
+
+int lightValue = 0;
+int threshold = 500;
+
+void setup() {
+  pinMode(buzzerPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  lightValue = analogRead(ldrPin);
+
+  Serial.print("Light Value: ");
+  Serial.println(lightValue);
+
+  if (lightValue < threshold) {
+    tone(buzzerPin, 1000);
+  }
+  else {
+    noTone(buzzerPin);
+  }
+
+  delay(200);
+}
